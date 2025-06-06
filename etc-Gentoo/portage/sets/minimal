@@ -39,6 +39,8 @@ sys-apps/usbutils
 
 sys-boot/grub
 
+sys-block/parted
+
 sys-fs/btrfs-progs
 sys-fs/cryptsetup
 sys-fs/genfstab
@@ -55,3 +57,5 @@ sys-power/hibernate-script
 
 sys-apps/ifplugd
 sys-kernel/modprobed-db
+
+sys-fs/exfatprogs
