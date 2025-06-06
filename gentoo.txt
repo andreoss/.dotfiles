@@ -5,6 +5,7 @@ if ! [ -e /etc/gentoo-release ]; then
 	exit 1
 fi
 doas mkdir -p /etc/portage/{package.use,sets,package.mask,package.accept_keywords}
+doas mkdir -p /etc/portage/savedconfig/{sys-kernel}
 
 doas rm -v /etc/portage/package.*/*
 doas rm -v /etc/portage/sets/*
@@ -15,4 +16,5 @@ doas cp -v etc-Gentoo/portage/package.mask/* \
 	/etc/portage/package.mask/
 
 doas cp -v etc-Gentoo/portage/sets/* /etc/portage/sets/
+doas cp -v etc-Gentoo/portage/savedconfig/sys-kernel/* /etc/portage/savedconfig/sys-kernel/gentoo-kernel
 doas cp -v etc-Gentoo/portage/*.conf /etc/portage/
