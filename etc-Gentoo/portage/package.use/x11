@@ -1,7 +1,7 @@
 media-libs/libglvnd              X
 media-libs/vulkan-loader         X
-x11-base/xlibre-server           udev xvfb -minimal
-x11-base/xorg-server             udev xvfb -minimal
+x11-base/xlibre-server           udev xvfb xephyr -minimal
+x11-base/xorg-server             udev xvfb xephyr -minimal
 sys-apps/systemd-utils           udev
 x11-wm/icewm                     ao truetype gdk-pixbuf imlib nls
 x11-misc/rofi                    X

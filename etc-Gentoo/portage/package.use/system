@@ -3,3 +3,5 @@ net-wireless/wpa_supplicant -privsep wps fasteap
 net-misc/dhcpcd             privsep
 net-firewall/iptables       conntrack
 sys-boot/grub               truetype
+dev-libs/libsodium          -verify-sig
+app-emulation/virtualbox    pulseaudio vnc

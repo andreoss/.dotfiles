@@ -1,7 +1,7 @@
 media-libs/libjpeg-turbo java
 
-app-emulation/qemu bpf static-user fuse xen usb usdredir systemtap
-app-emulation/qemu QEMU_SOFTMMU_TARGETS="x86_64" QEMU_USER_TARGETS="x86_64"
+app-emulation/qemu bpf static-user fuse xen usb usdredir systemtap virgl numa
+app-emulation/qemu QEMU_SOFTMMU_TARGETS="x86_64 i386" QEMU_USER_TARGETS="x86_64 i386"
 
 app-containers/docker-credential-helpers pass
 
