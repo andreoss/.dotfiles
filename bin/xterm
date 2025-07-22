@@ -1,6 +1,6 @@
 #!/bin/sh
 
-for t in alacritty urxvt xterm; do
+for t in urxvt xterm; do
 	if type "$t" >/dev/null; then
 		exec "$t" "$@"
 	fi
