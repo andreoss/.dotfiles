@@ -1,7 +1,6 @@
 media-libs/libjpeg-turbo java
 
-app-emulation/qemu bpf static-user fuse xen usb usdredir systemtap virgl numa
-app-emulation/qemu QEMU_SOFTMMU_TARGETS="x86_64 i386" QEMU_USER_TARGETS="x86_64 i386"
+app-emulation/qemu X gtk bpf static-user fuse xen usb usdredir systemtap virgl numa io-uring spice passt virgl opengl
 
 app-containers/docker-credential-helpers pass
 
@@ -11,3 +10,7 @@ sci-libs/lapack flexiblas
 sys-firmware/ipxe binary
 sys-firmware/sgabios binary
 
+media-libs/libsdl2 gles2
+media-libs/nettle  gmp
+net-libs/ngtcp2    gnutls
+app-emulation/virtualbox gui
