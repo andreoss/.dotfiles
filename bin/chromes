@@ -30,7 +30,7 @@ make_path($profiles_root) unless -d $profiles_root;
 make_path($profiles_cache) unless -d $profiles_cache;
 
 my $chromium;
-for my $exe ('ungoogled-chromium', 'iridium', 'chromium', 'chrome') {
+for my $exe ('ungoogled-chromium', 'chromium-bin', 'iridium', 'chromium', 'chrome') {
     if (system("which $exe > /dev/null 2>&1") == 0) {
         $chromium = $exe;
         last;
@@ -46,7 +46,12 @@ if (!$profile_name) {
 
 crap("No profile selected") unless $profile_name =~ /\S+/;
 
-crap("Not exists $profile_name - $profiles_root/$profile_name") unless -d "$profiles_root/$profile_name";
+unless (-d "$profiles_root/$profile_name") {
+    my $answer = dmenu("Create", "Cancel");
+    crap("Profile '$profile_name' does not exist") unless $answer eq 'Create';
+    make_path("$profiles_root/$profile_name");
+    make_path("$profiles_cache/$profile_name");
+}
 
 my $homepage = 'about:config';
 my $workspace = '';
@@ -67,17 +72,26 @@ if ($profile_name eq 'Github') {
     $workspace = 5;
     $homepage = "https://app.slack.com";
     $kiosk = 1;
+} elsif ($profile_name eq 'RDP') {
+    $workspace = 5;
+    $homepage = 'https://windows.cloud.microsoft/';
+    $kiosk = 1;
 } else {
     $workspace = 6;
 }
 
 my @extra_args;
 if ($kiosk) {
+    my $ext = "$ENV{HOME}/.config/chromium-extension/single-window";
     push @extra_args, (
         '--noerrdialogs',
         '--enable-features=OverlayScrollbar',
         "--app=$homepage",
-        '--start-maximized'
+        '--start-maximized',
+        '--no-default-browser-check',
+        '--no-first-run',
+        "--load-extension=$ext",
+        "--disable-extensions-except=$ext"
     );
 }
 

@@ -52,6 +52,7 @@ dotfiles:
 	$(LN) ${HOME}/.dotfiles/gtk-3.0.ini        ${HOME}/.config/gtk-3.0/settings.ini
 	$(LN) ${HOME}/.dotfiles/sxhkdrc	           ${HOME}/.config/sxhkd/sxhkdrc
 	$(LN) ${HOME}/.dotfiles/alacritty.toml     ${HOME}/.config/alacritty/alacritty.toml
+	$(LN) ${HOME}/.dotfiles/chromium-extension ${HOME}/.config/chromium-extension
 
 	$(LN) ${HOME}/.dotfiles/labwc/autostart    ${HOME}/.config/labwc/
 	$(LN) ${HOME}/.dotfiles/labwc/environment  ${HOME}/.config/labwc/

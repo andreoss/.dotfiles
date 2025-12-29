@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Force Single Window",
+  "version": "1.0",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*",
+        "https://web.telegram.org/*",
+        "https://web.whatsapp.com/*",
+        "https://app.slack.com/*",
+        "https://windows.cloud.microsoft/*"
+      ],
+      "js": ["single-window.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}
