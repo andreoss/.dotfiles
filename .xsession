@@ -4,7 +4,10 @@
 . "$HOME"/.kshrc
 
 XKB_DEFAULT_LAYOUT=us,ru
-XKB_DEFAULT_OPTIONS=ctrl:nocaps,grp:shifts_toggle,compose:ralt
+XKB_DEFAULT_OPTIONS="ctrl:nocaps,${XKB_DEFAULT_OPTIONS}"
+XKB_DEFAULT_OPTIONS="grp:shifts_toggle,${XKB_DEFAULT_OPTIONS}"
+XKB_DEFAULT_OPTIONS="compose:ralt,${XKB_DEFAULT_OPTIONS}"
+setxkbmap "$XKB_DEFAULT_LAYOUT" -option "$XKB_DEFAULT_OPTIONS"
 
 DPI="${DPI:-100}"
 
@@ -76,10 +79,6 @@ echo "Xcursor.theme: Adwaita" | tee -a "$HOME"/.Xresources."$HOSTNAME"
 echo "Xcursor.size: $((24 * $DPI / 100))" | tee -a "$HOME"/.Xresources."$HOSTNAME"
 
 xrdb -merge "$HOME"/.Xresources."$HOSTNAME"
-
-setxkbmap "$XKB_DEFAULT_LAYOUT" -option "$XKB_DEFAULT_OPTIONS"
-
-xcape &
 
 ulimit -Sc 0
 
