@@ -9,7 +9,7 @@ dev-libs/libxml2 icu
 media-libs/harfbuzz icu
 sys-libs/zlib minizip
 
-media-video/mpv -javascript pipewire
+media-video/mpv -javascript pipewire dvd
 media-video/ffmpeg vpx opus
 media-gfx/qrencode png
 

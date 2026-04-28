@@ -2,7 +2,7 @@ net-analyzer/iftop
 net-analyzer/mtr
 net-analyzer/nmap
 net-analyzer/xprobe
-net-dns/bind-tools
+net-dns/bind
 net-dns/dnscrypt-proxy
 net-dns/unbound
 net-fs/sshfs

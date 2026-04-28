@@ -1,1 +1,2 @@
 media-video/pipewire alsa sound-server
+media-libs/pcaudiolib pulseaudio

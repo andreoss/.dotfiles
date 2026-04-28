@@ -16,7 +16,6 @@ media-fonts/unifont
 media-gfx/imagemagick
 media-gfx/scrot
 media-gfx/zbar
-sys-power/acpilight
 x11-apps/setxkbmap
 x11-apps/xdm
 x11-base/xlibre-server
