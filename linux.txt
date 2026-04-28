@@ -31,7 +31,10 @@ then
     doas rc-update add macchanger boot
 fi
 
-doas ./adduser.txt "a"
+if ! id "a" >/dev/null 2>&1
+then
+    doas ./adduser.txt "a"
+fi
 
 if type openrc
 then
