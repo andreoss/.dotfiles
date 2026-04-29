@@ -41,6 +41,7 @@ dotfiles:
 	$(ND) ${HOME}/.config/dunst/
 	$(ND) ${HOME}/.config/gtk-3.0/
 	$(ND) ${HOME}/.config/sxhkd/
+	$(ND) ${HOME}/.config/alacritty/
 	$(ND) ${HOME}/.config/
 	$(ND) ${HOME}/.icewm/
 
