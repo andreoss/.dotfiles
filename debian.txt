@@ -1,0 +1,92 @@
+#!/bin/sh
+./linux.txt
+if ! [ -e /etc/debian_version ]; then
+	>&2 echo "Not a Debian system"
+	exit 1
+fi
+
+MINIMAL="
+opendoas pass pass-otp rsyslog
+7zip lzip thinkfan
+screen zsh make git
+macchanger nmap
+nftables iptables openvpn wpasupplicant
+fwupd hwinfo inxi lm-sensors pciutils pv usbutils
+parted btrfs-progs cryptsetup lvm2 exfatprogs
+firmware-linux acpi acpid
+"
+
+DEV="
+docker.io docker-compose
+podman podman-compose
+mariadb-server postgresql redis-server
+gh glab ack flatpak firejail stress-ng
+jq httpie direnv uncrustify
+python3 avrdude dfu-util libhwloc-dev libhidapi-dev clang
+cloc dos2unix valgrind
+"
+
+EMACSEN="
+emacs elpa-magit slime
+"
+
+GRAPHICAL="
+conky-all zathura zathura-pdf-poppler
+xfonts-100dpi xfonts-75dpi xfonts-cyrillic
+fonts-noto fonts-noto-cjk fonts-noto-color-emoji
+fonts-terminus fonts-unifont
+imagemagick scrot zbar-tools
+x11-xserver-utils xdm xserver-xorg
+dunst rofi sxhkd rxvt-unicode icewm
+xsecurelock xclip x11-utils
+"
+
+JAVA="
+openjdk-21-jdk openjdk-25-jdk maven
+"
+
+MAIL="
+msmtp notmuch
+"
+
+MEDIA="
+pipewire pipewire-pulse mpv pavucontrol rtkit feh
+"
+
+NETWORK="
+iftop mtr-tiny nmap bind9 bind9-utils dnscrypt-proxy unbound sshfs ethtool
+"
+
+NVIDIA="
+nvidia-kernel-dkms nvidia-driver nvidia-cuda-toolkit nvtop
+"
+
+OFFICE="
+aspell-en hunspell-en-us
+texlive-latex-base texlive-latex-extra texlive-luatex
+"
+
+PERL="
+perl cpanminus liblwp-protocol-https-perl libmojolicious-perl libperl-critic-perl
+"
+
+VM="
+qemu-kvm qemu-guest-agent tigervnc-standalone-server
+"
+
+WEB="
+aria2 yt-dlp
+"
+
+if [ -f /etc/apt/sources.list.d/debian.sources ]; then
+	doas sed -i 's/^Components: main$/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources
+else
+	doas sed -i 's/^\(deb .* main\)$/\1 contrib non-free non-free-firmware/' /etc/apt/sources.list
+fi
+
+doas apt-get update
+doas apt-get install -y \
+	$MINIMAL $DEV $EMACSEN $GRAPHICAL $JAVA $MAIL $MEDIA \
+	$NETWORK $NVIDIA $OFFICE $PERL $VM $WEB
+
+doas systemctl enable ssh docker acpid
