@@ -57,10 +57,6 @@ NETWORK="
 iftop mtr-tiny nmap bind9 bind9-utils dnscrypt-proxy unbound sshfs ethtool
 "
 
-NVIDIA="
-nvidia-kernel-dkms nvidia-driver nvidia-cuda-toolkit nvtop
-"
-
 OFFICE="
 aspell-en hunspell-en-us
 texlive-latex-base texlive-latex-extra texlive-luatex
@@ -87,6 +83,8 @@ fi
 doas apt-get update
 doas apt-get install -y \
 	$MINIMAL $DEV $EMACSEN $GRAPHICAL $JAVA $MAIL $MEDIA \
-	$NETWORK $NVIDIA $OFFICE $PERL $VM $WEB
+	$NETWORK $OFFICE $PERL $VM $WEB
 
 doas systemctl enable ssh docker acpid
+
+[ -x ./debian-nvidia.txt ] && ./debian-nvidia.txt

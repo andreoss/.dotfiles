@@ -42,8 +42,6 @@ ksh93
 mpv
 notmuch
 notmuch-emacs
-nvidia-driver
-nvidia-xconfig
 openvpn
 p5-ack
 pass-otp

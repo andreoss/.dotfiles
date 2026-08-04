@@ -1,0 +1,11 @@
+#!/bin/sh
+if ! lspci 2>/dev/null | grep -qi nvidia; then
+	>&2 echo "No NVIDIA device found, skipping"
+	exit 0
+fi
+
+NVIDIA="
+nvidia-kernel-dkms nvidia-driver nvidia-cuda-toolkit nvtop
+"
+
+doas apt-get install -y $NVIDIA

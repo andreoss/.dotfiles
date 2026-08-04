@@ -62,10 +62,6 @@ NETWORK="
 iftop mtr nmap bind bind-utils dnscrypt-proxy unbound fuse-sshfs ethtool
 "
 
-NVIDIA="
-akmod-nvidia xorg-x11-drv-nvidia xorg-x11-drv-nvidia-cuda nvtop
-"
-
 OFFICE="
 aspell-en hunspell-en
 texlive-scheme-basic texlive-collection-latexextra texlive-collection-luatex
@@ -86,6 +82,8 @@ browserpass aria2 yt-dlp
 
 doas dnf install -y \
 	$MINIMAL $DEV $EMACSEN $GRAPHICAL $JAVA $MAIL $MEDIA $ML \
-	$NETWORK $NVIDIA $OFFICE $PERL $VM $WEB
+	$NETWORK $OFFICE $PERL $VM $WEB
 
 doas systemctl enable sshd docker acpid
+
+[ -x ./fedora-nvidia.txt ] && ./fedora-nvidia.txt

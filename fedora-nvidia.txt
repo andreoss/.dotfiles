@@ -1,0 +1,11 @@
+#!/bin/sh
+if ! lspci 2>/dev/null | grep -qi nvidia; then
+	>&2 echo "No NVIDIA device found, skipping"
+	exit 0
+fi
+
+NVIDIA="
+akmod-nvidia xorg-x11-drv-nvidia xorg-x11-drv-nvidia-cuda nvtop
+"
+
+doas dnf install -y $NVIDIA
